@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <custom_discount_label>
+            <general>
+                <show_discount_label>0</show_discount_label>
+                <custom_label>Descuento</custom_label>
+                <custom_label_text_and_border_color>#00a650</custom_label_text_and_border_color>
+                <custom_label_background_color>#ffffff</custom_label_background_color>
+            </general>
+            <cart_columns>
+                <normal_price_label>Normal</normal_price_label>
+                <normal_price_color>#000000</normal_price_color>
+                <discount_total_label>Descuento</discount_total_label>
+                <discount_total_color>#ff0000</discount_total_color>
+            </cart_columns>
+            <promo_breakdown>
+                <enabled>1</enabled>
+                <title>Promociones aplicadas</title>
+                <title_color/>
+                <rule_name_color/>
+                <description_color>#757575</description_color>
+                <rule_amount_color>#1a7f37</rule_amount_color>
+                <total_label>Total de descuentos adicionales</total_label>
+                <total_label_color/>
+                <total_amount_color>#1a7f37</total_amount_color>
+                <coupon_fallback_label>Cupón de descuento</coupon_fallback_label>
+                <coupon_prefix>Cupón</coupon_prefix>
+                <single_row_label>Descuento aplicado</single_row_label>
+                <divider_color>#e5e5e5</divider_color>
+                <background_color/>
+            </promo_breakdown>
+        </custom_discount_label>
+    </default>
+</config>

@@ -1,0 +1,51 @@
+/* LeanCommerce_DiscountLabel: per-rule discount rows in cart and checkout totals.
+   Own classes (lcdl-*) because some themes hide ".discount.coupon" inside ".cart-totals". */
+.lcdl-discount-heading th.mark {
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+    text-align: left;
+}
+
+.lcdl-discount-heading__title {
+    display: block;
+    font-weight: 600;
+}
+
+.lcdl-discount-line th.mark,
+.lcdl-discount-total th.mark {
+    text-align: left;
+    vertical-align: top;
+}
+
+.lcdl-discount-line__label {
+    display: block;
+    font-weight: 600;
+}
+
+.lcdl-discount-line__description {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.9em;
+    font-weight: 400;
+    color: #757575;
+}
+
+.lcdl-discount-line td.amount,
+.lcdl-discount-total td.amount {
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.lcdl-discount-total th.mark,
+.lcdl-discount-total td.amount {
+    padding-top: 10px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.lcdl-discount-total__label {
+    font-weight: 600;
+}
+
+.lcdl-discount-amount {
+    color: #1a7f37;
+}

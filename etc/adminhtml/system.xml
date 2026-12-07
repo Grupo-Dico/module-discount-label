@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <!-- Same tab id as LeanCommerce_Core: Magento merges both declarations, so this module
+             does not need LeanCommerce_Core to be installed. -->
+        <tab id="leancommerce" translate="label" sortOrder="5000" class="leancommerce-tab">
+            <label>LeanCommerce</label>
+        </tab>
+        <section id="custom_discount_label" translate="label" type="text" sortOrder="1"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Discount Label</label>
+            <tab>leancommerce</tab>
+            <resource>LeanCommerce_DiscountLabel::configuration</resource>
+            <group id="general" translate="label" type="text" sortOrder="1"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="show_discount_label" translate="label" type="select" sortOrder="0"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Mostrar etiqueta de descuento</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="custom_label" translate="label comment" sortOrder="1" type="text"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Custom Discount Label</label>
+                    <comment>Example: "Special Discount"</comment>
+                </field>
+                <field id="custom_label_text_and_border_color" translate="label" sortOrder="2" type="text"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Text and Border Color</label>
+                    <validate>required-entry</validate>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="custom_label_background_color" translate="label" sortOrder="3" type="text"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Background Color</label>
+                    <validate>required-entry</validate>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+            </group>
+            <group id="cart_columns" translate="label" type="text" sortOrder="2"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Cart Columns</label>
+                <field id="normal_price_label" translate="label comment" type="text" sortOrder="1"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Etiqueta "Precio Normal"</label>
+                    <comment>Texto mostrado en la cabecera del carrito</comment>
+                </field>
+                <field id="normal_price_color" translate="label" type="text" sortOrder="2"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color de etiqueta "Precio Normal"</label>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="discount_total_label" translate="label comment" type="text" sortOrder="3"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Etiqueta "Descuento Total"</label>
+                    <comment>Texto mostrado en la cabecera del carrito</comment>
+                </field>
+                <field id="discount_total_color" translate="label" type="text" sortOrder="4"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color de etiqueta "Descuento Total"</label>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+            </group>
+            <group id="promo_breakdown" translate="label comment" type="text" sortOrder="3"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Desglose de promociones</label>
+                <comment>Presentación del descuento por regla y cupón en el carrito y en el resumen del checkout. No cambia ningún cálculo.</comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="1"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Mostrar desglose de promociones</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>En No se muestra una sola fila de descuento con el texto de "Texto de la fila única".</comment>
+                </field>
+                <field id="title" translate="label comment" type="text" sortOrder="2"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Título del bloque</label>
+                </field>
+                <field id="title_color" translate="label comment" type="text" sortOrder="3"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color del título</label>
+                    <comment>Vacío = color actual del tema.</comment>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="rule_name_color" translate="label comment" type="text" sortOrder="4"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color del nombre de la regla</label>
+                    <comment>Vacío = color actual del tema.</comment>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="description_color" translate="label comment" type="text" sortOrder="5"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color de la descripción</label>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="rule_amount_color" translate="label comment" type="text" sortOrder="6"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color del monto por regla</label>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="total_label" translate="label comment" type="text" sortOrder="7"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Texto de la fila de total</label>
+                </field>
+                <field id="total_label_color" translate="label comment" type="text" sortOrder="8"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color del texto de la fila de total</label>
+                    <comment>Vacío = color actual del tema.</comment>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="total_amount_color" translate="label comment" type="text" sortOrder="9"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color del monto total</label>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="coupon_fallback_label" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Texto para cupón sin nombre propio</label>
+                    <comment>Se usa cuando la regla se llama igual que el código del cupón y no tiene etiqueta de tienda.</comment>
+                </field>
+                <field id="coupon_prefix" translate="label comment" type="text" sortOrder="11"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Prefijo de la descripción del cupón</label>
+                    <comment>Se muestra como «prefijo CÓDIGO».</comment>
+                </field>
+                <field id="single_row_label" translate="label comment" type="text" sortOrder="12"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Texto de la fila única sin desglose</label>
+                </field>
+                <field id="divider_color" translate="label comment" type="text" sortOrder="13"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color de las líneas divisorias</label>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+                <field id="background_color" translate="label comment" type="text" sortOrder="14"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Color de fondo del bloque</label>
+                    <comment>Vacío = sin fondo.</comment>
+                    <frontend_model>LeanCommerce\DiscountLabel\Block\ColorPicker</frontend_model>
+                    <backend_model>LeanCommerce\DiscountLabel\Model\Config\Backend\HexColor</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

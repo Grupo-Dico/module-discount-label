@@ -1,0 +1,25 @@
+{
+    "name": "leancommerce/module-discount-label",
+    "description": "Cart savings label, cart column labels and per-rule discount breakdown (cart and checkout) for Magento 2 Community Edition.",
+    "type": "magento2-module",
+    "license": [
+        "proprietary"
+    ],
+    "require": {
+        "php": ">=7.4",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-checkout": "*",
+        "magento/module-config": "*",
+        "magento/module-quote": "*",
+        "magento/module-sales-rule": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "LeanCommerce\\DiscountLabel\\": ""
+        }
+    }
+}

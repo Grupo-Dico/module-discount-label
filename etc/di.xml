@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Quote\Model\Cart\CartTotalRepository">
+        <plugin name="leancommerce_discount_label_breakdown"
+                type="LeanCommerce\DiscountLabel\Plugin\CartTotalRepositoryPlugin"/>
+    </type>
+    <!-- Optional: this observer only exists on portals that ship GDMexico_LabelCoupon. -->
+    <type name="GDMexico\LabelCoupon\Observer\ModifyCouponDescription">
+        <plugin name="leancommerce_discount_label_keep_rule_labels"
+                type="LeanCommerce\DiscountLabel\Plugin\PreventCouponDescriptionOverwrite"/>
+    </type>
+</config>

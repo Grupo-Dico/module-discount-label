@@ -1,0 +1,46 @@
+<!-- ko if: isDisplayed() -->
+    <!-- ko if: hasBreakdown() -->
+    <tr class="totals lcdl-discount-heading" data-bind="style: getRowStyle(false)">
+        <th class="mark" colspan="2" scope="colgroup" data-bind="style: {borderTopColor: getColor('divider')}">
+            <span class="lcdl-discount-heading__title"
+                  data-bind="text: getBreakdownTitle(), style: {color: getColor('title')}"></span>
+        </th>
+    </tr>
+    <!-- ko foreach: getBreakdown() -->
+    <tr class="totals lcdl-discount-line" data-bind="style: $parent.getRowStyle(false)">
+        <th class="mark" scope="row">
+            <span class="lcdl-discount-line__label"
+                  data-bind="text: label, style: {color: $parent.getColor('rule_name')}"></span>
+            <!-- ko if: description -->
+            <span class="lcdl-discount-line__description"
+                  data-bind="text: description, style: {color: $parent.getColor('description')}"></span>
+            <!-- /ko -->
+        </th>
+        <td class="amount" data-bind="attr: {'data-th': label}">
+            <span class="price lcdl-discount-amount"
+                  data-bind="text: formatted, style: {color: $parent.getColor('rule_amount')}"></span>
+        </td>
+    </tr>
+    <!-- /ko -->
+    <tr class="totals lcdl-discount-total" data-bind="style: getRowStyle(false)">
+        <th class="mark" scope="row" data-bind="style: {borderTopColor: getColor('divider')}">
+            <span class="lcdl-discount-total__label"
+                  data-bind="text: getTotalLabel(), style: {color: getColor('total_label')}"></span>
+        </th>
+        <td class="amount" data-bind="attr: {'data-th': getTotalLabel()}, style: {borderTopColor: getColor('divider')}">
+            <span class="price lcdl-discount-amount"
+                  data-bind="text: getValue(), style: {color: getColor('total_amount')}"></span>
+        </td>
+    </tr>
+    <!-- /ko -->
+    <!-- ko ifnot: hasBreakdown() -->
+    <tr class="totals">
+        <th class="mark" scope="row">
+            <span class="title" data-bind="text: getTitle()"></span>
+        </th>
+        <td class="amount" data-bind="attr: {'data-th': getTitle()}">
+            <span><span class="price" data-bind="text: getValue()"></span></span>
+        </td>
+    </tr>
+    <!-- /ko -->
+<!-- /ko -->

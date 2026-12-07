@@ -1,0 +1,17 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \LeanCommerce\DiscountLabel\ViewModel\CartSavings $viewModel
+ */
+$viewModel = $block->getData('view_model');
+$box = $viewModel->getBox();
+if (!$box) {
+    return;
+}
+$style = 'border:1px solid ' . $box['color'] . ';color:' . $box['color'] . ';font-weight:600;'
+    . 'padding:10px;margin:15px 0 0;background-color:' . $box['background'] . ';';
+?>
+<div class="leancommerce-discount-label" style="<?= $escaper->escapeHtmlAttr($style) ?>">
+    <?= $escaper->escapeHtml(trim($box['text'] . ' ' . $box['amount'])) ?>
+</div>
