@@ -112,20 +112,16 @@ define([], function () {
                 },
 
                 /**
-                 * Title of the single row shown when there is no breakdown.
+                 * Title of the single row shown when there is no breakdown (disabled, or the rows do not
+                 * match Magento's total). Uses the configured text; falls back to Magento's own title
+                 * when the server did not send settings.
                  *
                  * @returns {String}
                  */
                 getTitle: function () {
-                    var title = String(this._super() || '').trim(),
-                        single = this.getPayload().settings.single_row_label || 'Descuento aplicado',
-                        match = title.match(/^(?:discount|descuento)(?:\s*aplicado)?\s*(\(.*\))?$/i);
+                    var single = this.getPayload().settings.single_row_label;
 
-                    if (!title || match) {
-                        return single + (match && match[1] ? ' ' + match[1] : '');
-                    }
-
-                    return title;
+                    return single ? single : this._super();
                 }
             });
         };
